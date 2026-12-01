@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MENTE FORTE: conhecimento, disciplina, psicologia, filosofia e desenvolvimento pessoal.">
+<title>MENTE FORTE | Desenvolvimento Pessoal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: #080808;
+    padding: 22px 15px;
+    text-align: center;
+    border-bottom: 1px solid #b89545;
+}
+
+header h1 {
+    color: #d6ad55;
+    letter-spacing: 3px;
+    font-size: 28px;
+}
+
+header p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 16px 10px;
+    background: #171717;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d6ad55;
+}
+
+.hero {
+    padding: 75px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #171717, #292010);
+}
+
+.hero h2 {
+    color: #d6ad55;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #ccc;
+    max-width: 550px;
+    margin: auto;
+}
+
+.botao {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 20px;
+    background: #d6ad55;
+    color: #111;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.botao:hover {
+    background: #f0c96e;
+}
+
+section {
+    padding: 40px 18px;
+    max-width: 1000px;
+    margin: auto;
+    scroll-margin-top: 75px;
+}
+
+section h2 {
+    color: #d6ad55;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.frase {
+    background: #1c1c1c;
+    border-left: 4px solid #d6ad55;
+    padding: 25px;
+    text-align: center;
+    border-radius: 7px;
+}
+
+.frase p {
+    font-size: 19px;
+}
+
+.frase span {
+    display: block;
+    color: #d6ad55;
+    margin-top: 15px;
+}
+
+.pesquisa {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    display: flex;
+    gap: 8px;
+}
+
+.pesquisa input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border-radius: 5px;
+    border: 1px solid #b89545;
+    background: #1c1c1c;
+    color: white;
+    font-size: 15px;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #1c1c1c;
+    border: 1px solid #49402c;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #d6ad55;
+}
+
+.card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-conteudo {
+    padding: 20px;
+}
+
+.card h3 {
+    color: #d6ad55;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #bbb;
+    font-size: 14px;
+}
+
+.resultado {
+    color: #d6ad55;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.artigo {
+    background: #1c1c1c;
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid #49402c;
+    margin-bottom: 20px;
+}
+
+.artigo h3 {
+    color: #d6ad55;
+    margin-bottom: 12px;
+}
+
+.artigo p {
+    color: #ddd;
+    margin-bottom: 12px;
+}
+
+.artigo h4 {
+    color: #d6ad55;
+    margin: 16px 0 7px;
+}
+
+.artigo ul {
+    padding-left: 22px;
+    color: #ddd;
+}
+
+.imagem-artigo {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #b89545;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.imagem-destaque {
+    width: 100%;
+    margin-bottom: 22px;
+    border: 1px solid #d6ad55;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1c1c1c;
+}
+
+.imagem-destaque img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.imagem-destaque p {
+    padding: 12px;
+    text-align: center;
+    color: #d6ad55;
+    margin: 0;
+}
+
+.acoes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.favorito {
+    background: transparent;
+    color: #d6ad55;
+    border: 1px solid #d6ad55;
+    padding: 10px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.favorito:hover {
+    background: #d6ad55;
+    color: #111;
+}
+
+footer {
+    background: #080808;
+    color: #aaa;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .pesquisa {
+        flex-direction: column;
+    }
+
+    .pesquisa .botao {
+        margin-top: 0;
+    }
+
+    .imagem-artigo {
+        height: 210px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="inicio">
+    <h1>MENTE FORTE</h1>
+    <p>Fortalece a tua mente. Transforma a tua vida.</p>
+</header>
+
+<nav>
+    <a href="#inicio">Início</a>
+    <a href="#frase">Frase do dia</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#favoritos">Favoritos</a>
+    <a href="#sobre">Sobre</a>
+</nav>
+
+<div class="hero">
+    <h2>Domina a tua mente</h2>
+    <p>
+        Conhecimento, disciplina e sabedoria.
+        Desenvolve a tua mentalidade e constrói
+        a vida que desejas.
+    </p>
+    <a href="#categorias" class="botao">Explorar conteúdos</a>
+</div>
+
+<section id="frase">
+    <h2>Frase do dia</h2>
+    <div class="frase">
+        <p id="fraseDia">"A maior vitória é aprender a dominar a si mesmo."</p>
+        <span id="autorDia">— Reflexão MENTE FORTE</span>
+    </div>
+</section>
+
+<section id="categorias">
+    <h2>Explora os nossos conteúdos</h2>
+
+    <div class="pesquisa">
+        <input type="search" id="campoPesquisa" placeholder="Pesquisar um conteúdo...">
+        <button class="botao" onclick="pesquisar()">Pesquisar</button>
+    </div>
+
+    <p class="resultado" id="resultadoPesquisa"></p>
+
+    <div class="grade" id="gradeCategorias">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800" alt="Arquitectura histórica">
+            <div class="card-conteudo">
+                <h3>Maquiavel</h3>
+                <p>Estratégia, poder, liderança e comportamento humano.</p>
+                <a href="#maquiavel" class="botao">Explorar</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800" alt="Paisagem tranquila">
+            <div class="card-conteudo">
+                <h3>Estoicismo</h3>
+                <p>Aprende a manter a calma e controlar as tuas reacções.</p>
+                <a href="#estoicismo" class="botao">Explorar</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=800" alt="Pessoa a pensar">
+            <div class="card-conteudo">
+                <h3>Psicologia</h3>
+                <p>Compreende as emoções, atitudes e comportamentos.</p>
+                <a href="#psicologia" class="botao">Explorar</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800" alt="Treino e disciplina">
+            <div class="card-conteudo">
+                <h3>Disciplina</h3>
+                <p>Desenvolve foco, consistência e autocontrolo.</p>
+                <a href="#disciplina" class="botao">Explorar</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=800" alt="Natureza e crescimento">
+            <div class="card-conteudo">
+                <h3>Motivação</h3>
+                <p>Supera obstáculos e trabalha pelos teus objectivos.</p>
+                <a href="#motivacao" class="botao">Explorar</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800" alt="Planeamento financeiro">
+            <div class="card-conteudo">
+                <h3>Riqueza e sucesso</h3>
+                <p>Conhece princípios de educação financeira e crescimento.</p>
+                <a href="#riqueza" class="botao">Explorar</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="maquiavel">
+    <h2>Maquiavel</h2>
+
+    <div class="imagem-destaque">
+        <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200" alt="Arquitectura histórica">
+        <p>Estratégia, poder e pensamento político</p>
+    </div>
+
+    <div class="artigo">
+        <img class="imagem-artigo" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1000" alt="Paisagem histórica">
+
+        <h3>Estratégia e poder</h3>
+        <p>
+            Nicolau Maquiavel foi um pensador político italiano.
+            As suas ideias ajudam a analisar o poder, a liderança
+            e o comportamento humano.
+        </p>
+        <h4>Conhece três princípios:</h4>
+        <ul>
+            <li>Observa antes de agir.</li>
+            <li>Conhece as intenções das pessoas.</li>
+            <li>Não confundas confiança com ingenuidade.</li>
+        </ul>
+        <p>O objectivo é compreender as relações humanas,
+        não manipular ou prejudicar os outros.</p>
+        <div class="acoes">
+            <button class="favorito" onclick="favoritar('Maquiavel')">☆ Guardar favorito</button>
+            <button class="favorito" onclick="partilhar('Maquiavel')">Partilhar</button>
+        </div>
+    </div>
+
+    <div class="artigo">
+        <img class="imagem-artigo" src="https://images.unsplash.com/photo-1523875194681-bedd468c58bf?w=1000" alt="Tabuleiro de xadrez">
+        <h3>O valor da estratégia</h3>
+        <p>
+            Pensar antes de agir permite avaliar riscos,
+            compreender situações e tomar decisões melhores.
+        </p>
+        <h4>Na prática:</h4>
+        <ul>
+            <li>Analisa as opções disponíveis.</li>
+            <li>Não tomes decisões apenas por impulso.</li>
+            <li>Aprende com as consequências das tuas escolhas.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="estoicismo">
+    <h2>Estoicismo</h2>
+    <div class="artigo">
+        <img class="imagem-artigo" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="Paisagem natural">
+        <h3>Domina as tuas reacções</h3>
+        <p>O estoicismo é uma filosofia que ensina a distinguir aquilo que podemos controlar daquilo que não podemos.</p>
+        <h4>Três ensinamentos:</h4>
+        <ul>
+            <li>Controla as tuas atitudes.</li>
+            <li>Aceita aquilo que não depende de ti.</li>
+            <li>Pensa antes de reagir.</li>
+        </ul>
+        <p>A verdadeira tranquilidade começa no modo como respondes aos acontecimentos.</p>
+        <div class="acoes">
+            <button class="favorito" onclick="favoritar('Estoicismo')">☆ Guardar favorito</button>
+            <button class="favorito" onclick="partilhar('Estoicismo')">Partilhar</button>
+        </div>
+    </div>
+</section>
+
+<section id="psicologia">
+    <h2>Psicologia</h2>
+    <div class="artigo">
+        <img class="imagem-artigo" src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1000" alt="Pessoa a refletir">
+        <h3>Compreende a mente humana</h3>
+        <p>A psicologia estuda a mente e o comportamento. Conhecer melhor as emoções ajuda a tomar decisões mais conscientes.</p>
+        <h4>Pratica estes hábitos:</h4>
+        <ul>
+            <li>Identifica aquilo que estás a sentir.</li>
+            <li>Escuta antes de tirar conclusões.</li>
+            <li>Procura compreender diferentes perspectivas.</li>
+        </ul>
+        <p>Conhecer a si mesmo é um passo importante para o crescimento pessoal.</p>
+        <div class="acoes">
+            <button class="favorito" onclick="favoritar('Psicologia')">☆ Guardar favorito</button>
+            <button class="favorito" onclick="partilhar('Psicologia')">Partilhar</button>
+        </div>
+    </div>
+</section>
+
+<section id="disciplina">
+    <h2>Disciplina</h2>
+    <div class="artigo">
+        <img class="imagem-artigo" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1000" alt="Pessoa a treinar">
+        <h3>Constrói consistência</h3>
+        <p>Disciplina é fazer aquilo que precisa de ser feito, mesmo quando a motivação não aparece.</p>
+        <h4>Começa assim:</h4>
+        <ul>
+            <li>Define três tarefas importantes por dia.</li>
+            <li>Evita adiar pequenas responsabilidades.</li>
+            <li>Cria uma rotina realista.</li>
+        </ul>
+        <p>Pequenas acções repetidas podem produzir grandes mudanças.</p>
+        <div class="acoes">
+            <button class="favorito" onclick="favoritar('Disciplina')">☆ Guardar favorito</button>
+            <button class="favorito" onclick="partilhar('Disciplina')">Partilhar</button>
+        </div>
+    </div>
+</section>
+
+<section id="motivacao">
+    <h2>Motivação</h2>
+    <div class="artigo">
+        <img class="imagem-artigo" src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1000" alt="Planta em crescimento">
+        <h3>Continua a avançar</h3>
+        <p>A motivação pode ajudar a começar, mas a consistência é o que permite continuar.</p>
+        <h4>Lembra-te:</h4>
+        <ul>
+            <li>Não precisas de ser perfeito.</li>
+            <li>Aprende com os erros.</li>
+            <li>Compara o teu progresso com o teu passado.</li>
+        </ul>
+        <p>O importante é não desistir de evoluir.</p>
+        <div class="acoes">
+            <button class="favorito" onclick="favoritar('Motivação')">☆ Guardar favorito</button>
+            <button class="favorito" onclick="partilhar('Motivação')">Partilhar</button>
+        </div>
+    </div>
+</section>
+
+<section id="riqueza">
+    <h2>Riqueza e sucesso</h2>
+    <div class="artigo">
+        <img class="imagem-artigo" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1000" alt="Planeamento financeiro">
+        <h3>Constrói uma vida financeira melhor</h3>
+        <p>A educação financeira ajuda a compreender como ganhar, organizar, poupar e investir dinheiro.</p>
+        <h4>Três princípios:</h4>
+        <ul>
+            <li>Controla as tuas despesas.</li>
+            <li>Cria o hábito de poupar.</li>
+            <li>Estuda antes de investir.</li>
+        </ul>
+        <p>O crescimento financeiro exige conhecimento, paciência e decisões responsáveis.</p>
+        <div class="acoes">
+            <button class="favorito" onclick="favoritar('Riqueza e sucesso')">☆ Guardar favorito</button>
+            <button class="favorito" onclick="partilhar('Riqueza e sucesso')">Partilhar</button>
+        </div>
+    </div>
+</section>
+
+<section id="favoritos">
+    <h2>Os meus favoritos</h2>
+    <div class="frase">
+        <div id="listaFavoritos">
+            <p>Ainda não guardaste nenhum conteúdo.</p>
+        </div>
+    </div>
+</section>
+
+<section id="sobre">
+    <h2>Sobre o MENTE FORTE</h2>
+    <div class="frase">
+        <p>
+            Um espaço dedicado ao conhecimento,
+            à disciplina, à sabedoria e ao
+            desenvolvimento pessoal.
+        </p>
+    </div>
+</section>
+
+<footer>
+    © 2026 MENTE FORTE. Todos os direitos reservados.
+    <p>Fortalece a tua mente. Transforma a tua vida.</p>
+</footer>
+
+<script>
+const frases = [
+    {
+        texto: "A maior vitória é aprender a dominar a si mesmo.",
+        autor: "Reflexão MENTE FORTE"
+    },
+    {
+        texto: "Não é o que acontece contigo, mas como reages que importa.",
+        autor: "Epicteto"
+    },
+    {
+        texto: "A disciplina é a ponte entre objectivos e realizações.",
+        autor: "Jim Rohn"
+    },
+    {
+        texto: "Conhecer a si mesmo é o começo de toda a sabedoria.",
+        autor: "Aristóteles"
+    }
+];
+
+const hoje = new Date();
+const indice = Math.floor(
+    (Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) /
+    86400000) % frases.length
+);
+
+document.getElementById("fraseDia").textContent =
+    '"' + frases[indice].texto + '"';
+
+document.getElementById("autorDia").textContent =
+    "— " + frases[indice].autor;
+
+function pesquisar() {
+    const campo = document.getElementById("campoPesquisa");
+    const termo = campo.value.trim().toLowerCase();
+    const cartoes = document.querySelectorAll("#gradeCategorias .card");
+    let encontrados = 0;
+
+    cartoes.forEach(function(card) {
+        const corresponde = card.textContent.toLowerCase().includes(termo);
+        card.style.display = corresponde ? "block" : "none";
+        if (corresponde) encontrados++;
+    });
+
+    const resultado = document.getElementById("resultadoPesquisa");
+
+    if (termo === "") {
+        resultado.textContent = "";
+        cartoes.forEach(card => card.style.display = "block");
+        return;
+    }
+
+    resultado.textContent = encontrados > 0
+        ? encontrados + " conteúdo(s) encontrado(s)."
+        : "Nenhum conteúdo encontrado.";
+}
+
+document.getElementById("campoPesquisa").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") pesquisar();
+});
+
+function obterFavoritos() {
+    try {
+        return JSON.parse(localStorage.getItem("menteForteFavoritos")) || [];
+    } catch (erro) {
+        return [];
+    }
+}
+
+function atualizarFavoritos() {
+    const lista = document.getElementById("listaFavoritos");
+    const favoritos = obterFavoritos();
+
+    if (favoritos.length === 0) {
+        lista.innerHTML = "<p>Ainda não guardaste nenhum conteúdo.</p>";
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    favoritos.forEach(function(nome) {
+        const linha = document.createElement("p");
+        linha.style.marginBottom = "12px";
+        linha.textContent = "★ " + nome + " ";
+
+        const botao = document.createElement("button");
+        botao.className = "favorito";
+        botao.textContent = "Remover";
+        botao.onclick = function() {
+            removerFavorito(nome);
+        };
+
+        linha.appendChild(botao);
+        lista.appendChild(linha);
+    });
+}
+
+function favoritar(nome) {
+    const favoritos = obterFavoritos();
+
+    if (favoritos.includes(nome)) {
+        alert("Este conteúdo já está nos teus favoritos.");
+        return;
+    }
+
+    favoritos.push(nome);
+
+    try {
+        localStorage.setItem("menteForteFavoritos", JSON.stringify(favoritos));
+        atualizarFavoritos();
+        alert("Conteúdo guardado nos favoritos!");
+    } catch (erro) {
+        alert("Não foi possível guardar. Verifica as definições do navegador.");
+    }
+}
+
+function removerFavorito(nome) {
+    const favoritos = obterFavoritos().filter(item => item !== nome);
+
+    try {
+        localStorage.setItem("menteForteFavoritos", JSON.stringify(favoritos));
+        atualizarFavoritos();
+    } catch (erro) {
+        alert("Não foi possível atualizar os favoritos.");
+    }
+}
+
+async function partilhar(nome) {
+    const texto = "Descobre " + nome + " no MENTE FORTE!";
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "MENTE FORTE",
+                text: texto
+            });
+        } catch (erro) {
+            // O utilizador pode cancelar a partilha.
+        }
+    } else {
+        try {
+            await navigator.clipboard.writeText(texto);
+            alert("Texto copiado. Já podes partilhar!");
+        } catch (erro) {
+            alert(texto);
+        }
+    }
+}
+
+atualizarFavoritos();
+</script>
+
+</body>
+</html>
